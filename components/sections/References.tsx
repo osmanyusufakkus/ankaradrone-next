@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import FadeUp from "@/components/ui/FadeUp";
 import Eyebrow from "@/components/ui/Eyebrow";
+import ProjectCardFace from "@/components/ui/ProjectCardFace";
 import VideoCard from "@/components/ui/VideoCard";
 import { PROJECTS, REFERENCE_PROJECTS } from "@/lib/projects";
 
@@ -75,52 +75,7 @@ export default function References() {
                   caption={project.title}
                   meta={project.client?.name}
                   className="aspect-9/16 rounded-[18px] border-[1.5px] border-white/6 bg-brand-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue hover:shadow-[0_24px_60px_rgba(33,150,243,.25)]"
-                  placeholder={
-                    <>
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,12,16,.05)_35%,rgba(8,12,16,.92)_100%)]"
-                      />
-                      {/* Fareyle gezenlere izlenebilir olduğunu gösteren simge;
-                          dokunmatikte VideoCard kendi simgesini sağ altta gösteriyor. */}
-                      <span
-                        aria-hidden
-                        className="absolute top-3 right-3 hidden h-7.5 w-7.5 items-center justify-center rounded-full border border-brand-blue/40 bg-brand-black/60 text-brand-blue-light backdrop-blur-sm transition-colors duration-300 group-hover:bg-brand-blue group-hover:text-white [@media(hover:hover)_and_(pointer:fine)]:flex"
-                      >
-                        <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </span>
-                      {project.client?.sector && (
-                        <span className="absolute top-3 left-3 rounded-pill border border-brand-blue/30 bg-brand-black/60 px-2.5 py-1 text-[9px] font-bold tracking-[2px] text-brand-blue-light uppercase backdrop-blur-sm">
-                          {project.client.sector}
-                        </span>
-                      )}
-                      <span className="absolute inset-x-0 bottom-0 p-3.5 pr-12 text-left">
-                        {project.client?.logoUrl && (
-                          <span className="relative mb-2.5 block h-11 w-full">
-                            <Image
-                              src={project.client.logoUrl}
-                              alt={project.client.name}
-                              fill
-                              sizes="170px"
-                              className="object-contain object-left-bottom"
-                            />
-                          </span>
-                        )}
-                        {/* Logo firmanın kendisiyse ad tekrar yazılmıyor. */}
-                        {(!project.client?.logoUrl || project.client.logoIsProject) && (
-                          <span className="block font-display text-[21px] leading-none tracking-wide text-brand-white">
-                            {project.client?.name}
-                          </span>
-                        )}
-                        <span className="mt-1.5 block text-[11px] leading-snug text-white/65">
-                          {/* Kartta proje adı; tür ve konum proje sayfasında. */}
-                          {project.title.split(" – ")[0]}
-                        </span>
-                      </span>
-                    </>
-                  }
+                  placeholder={<ProjectCardFace project={project} />}
                 />
               </li>
             ))}

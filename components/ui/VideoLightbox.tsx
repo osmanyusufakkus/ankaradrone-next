@@ -31,6 +31,8 @@ type VideoLightboxProps = {
   meta?: string;
   /** Kapanışta odağın geri döneceği eleman. */
   returnFocusTo?: React.RefObject<HTMLElement | null>;
+  /** Oynatıcının büyüyerek çıkacağı nokta (ekran pikseli). Boşsa ortada belirir. */
+  growFrom?: { x: number; y: number };
 };
 
 export default function VideoLightbox({
@@ -44,8 +46,10 @@ export default function VideoLightbox({
   caption,
   meta,
   returnFocusTo,
+  growFrom,
 }: VideoLightboxProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
   const mounted = useMounted();
 
   useEffect(() => {
@@ -67,6 +71,22 @@ export default function VideoLightbox({
     };
   }, [open, onClose, returnFocusTo]);
 
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!open || !growFrom || !player) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = player.getBoundingClientRect();
+    const dx = growFrom.x - (box.left + box.width / 2);
+    const dy = growFrom.y - (box.top + box.height / 2);
+    player.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px) scale(0.08)`, opacity: 0.4, borderRadius: "50%" },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 620, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    );
+  }, [open, growFrom]);
+
   if (!mounted || !open) return null;
 
   const portrait = youtubeVertical || !youtubeId;
@@ -83,8 +103,9 @@ export default function VideoLightbox({
       className="animate-modal-fade fixed inset-0 z-200 flex items-center justify-center gap-10 bg-brand-black/80 p-6 backdrop-blur-xl max-md:flex-col max-md:gap-6"
     >
       <div
+        ref={playerRef}
         onClick={(e) => e.stopPropagation()}
-        className={`animate-modal-pop relative shrink-0 overflow-hidden rounded-drone bg-black shadow-[0_40px_120px_rgba(0,0,0,.65)] ring-1 ring-white/10 ${
+        className={`${growFrom ? "" : "animate-modal-pop"} relative shrink-0 overflow-hidden rounded-drone bg-black shadow-[0_40px_120px_rgba(0,0,0,.65)] ring-1 ring-white/10 ${
           portrait
             ? // Dikey kutuyu YÜKSEKLİK sürüyor, genişlik orandan türüyor. Hem
               // yükseklik hem genişlik sınırı aynı anda bağlanırsa oran bozulur

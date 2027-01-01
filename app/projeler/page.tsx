@@ -4,7 +4,7 @@ import Link from "next/link";
 import Eyebrow from "@/components/ui/Eyebrow";
 import ProjectCover from "@/components/ui/ProjectCover";
 import ProjectMap from "@/components/sections/ProjectMap";
-import { MAP_AREAS } from "@/lib/map";
+import { MAP_AREAS, MAP_STOPS } from "@/lib/map";
 import { PROJECTS } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -22,11 +22,11 @@ export default function ProjelerPage() {
             TAMAMLANAN <span className="text-brand-blue">PROJELER</span>
           </h1>
           <p className="mt-4 max-w-[580px] text-base leading-relaxed font-light text-brand-offwhite">
-            Haritada bir semt seçin, orada çektiğimiz işler açılsın. Tüm liste hemen altında.
+            Drone&apos;u semt semt uçurun, orada çektiğimiz işleri izleyin. Tüm liste hemen altında.
           </p>
         </div>
 
-        <ProjectMap areas={MAP_AREAS} />
+        <ProjectMap areas={MAP_AREAS} stops={MAP_STOPS} />
 
         <h2 className="mb-6 font-display text-3xl tracking-wide text-brand-white">
           Tüm projeler ({PROJECTS.length})
