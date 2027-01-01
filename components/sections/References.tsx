@@ -3,6 +3,7 @@ import Link from "next/link";
 import FadeUp from "@/components/ui/FadeUp";
 import Eyebrow from "@/components/ui/Eyebrow";
 import VideoCard from "@/components/ui/VideoCard";
+import ReelsProvider, { type ReelItem } from "@/components/ui/ReelsViewer";
 import { PROJECTS, REFERENCE_PROJECTS } from "@/lib/projects";
 
 /**
@@ -11,8 +12,8 @@ import { PROJECTS, REFERENCE_PROJECTS } from "@/lib/projects";
  * Eskiden logo/baş harf ızgarası + yan vitrin panosuydu; logo olmadan kartlar
  * yalnızca iki harf gösteriyor, pano ile ızgara arasındaki bağı anlatmak için
  * "üzerine gelin, yandaki panoda" açıklaması gerekiyordu. Artık kartın kendisi
- * işi gösteriyor: üzerine gelince önizleme oynar, tıklayınca büyür, oradan
- * projenin sayfasına geçilir (bkz. VideoCard).
+ * işi gösteriyor: tıklayınca tam ekran açılır, yukarı kaydırdıkça sıradaki
+ * proje gelir (bkz. ReelsViewer); oradan projenin sayfasına geçilir.
  *
  * Veri lib/projects.tsx → REFERENCE_PROJECTS'ten gelir (firma başına bir iş).
  * Masaüstünde ilk MAX_CARDS iş + "tamamı" kartı; mobilde aynı liste yana
@@ -28,6 +29,27 @@ export default function References() {
     .slice(0, MAX_CARDS);
   const total = PROJECTS.length;
 
+  // Kaydırma sırası: önce duvarda görünen kartlar (aynı sırayla), sonra duvara
+  // sığmayan projeler. Böylece 12. karttan sonra da izlemeye devam edilir.
+  const reels: ReelItem[] = [...shown, ...PROJECTS.filter((p) => !shown.includes(p))].flatMap(
+    (project) =>
+      project.youtubeId
+        ? [
+            {
+              slug: project.slug,
+              youtubeId: project.youtubeId,
+              title: project.title.split(" – ")[0],
+              clientName: project.client?.name,
+              sector: project.client?.sector,
+              location: project.location,
+              cover: project.coverImage,
+              logoUrl: project.client?.logoUrl,
+              logoIsProject: project.client?.logoIsProject,
+            },
+          ]
+        : [],
+  );
+
   return (
     <section id="references" className="section-black-to-dark scroll-mt-24 py-25">
       <div className="mx-auto max-w-[1240px] px-8">
@@ -40,7 +62,7 @@ export default function References() {
             <p className="max-w-[580px] text-base leading-relaxed font-light text-brand-offwhite">
               Birlikte çalıştığımız firmalar ve onlar için çektiğimiz işler.{" "}
               <span className="max-md:hidden">
-                Bir karta tıklayın, video açılsın; oradan projenin tamamına geçin.
+                Bir karta tıklayın, video açılsın; kaydırdıkça sıradaki proje gelsin.
               </span>
               <span className="md:hidden">Kaydırın, dokunun, izleyin.</span>
             </p>
@@ -53,6 +75,7 @@ export default function References() {
           </Link>
         </FadeUp>
 
+        <ReelsProvider items={reels}>
         <FadeUp delay="0.1s">
           {/* Masaüstü/tablet: ızgara. Mobil: kaydırma şeridi (kenara taşan,
               sıradaki kartın ucu görünür; snap ile kart kart durur). */}
@@ -74,6 +97,7 @@ export default function References() {
                   projectHref={`/projeler/${project.slug}`}
                   caption={project.title}
                   meta={project.client?.name}
+                  reelSlug={project.slug}
                   className="aspect-9/16 rounded-[18px] border-[1.5px] border-white/6 bg-brand-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue hover:shadow-[0_24px_60px_rgba(33,150,243,.25)]"
                   placeholder={
                     <>
@@ -153,6 +177,7 @@ export default function References() {
             Tüm projeler ({total}) →
           </Link>
         </FadeUp>
+        </ReelsProvider>
       </div>
     </section>
   );
