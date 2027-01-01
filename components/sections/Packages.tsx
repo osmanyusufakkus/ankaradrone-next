@@ -1,6 +1,7 @@
 import Link from "next/link";
 import FadeUp from "@/components/ui/FadeUp";
 import VideoCard from "@/components/ui/VideoCard";
+import MobileCarousel from "@/components/ui/MobileCarousel";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 
@@ -199,7 +200,7 @@ export default function Packages() {
   return (
     <section id="packages" className="section-black-to-dark scroll-mt-24 py-25">
       <div className="mx-auto max-w-[1240px] px-8">
-        <FadeUp className="mb-20">
+        <FadeUp className="mb-20 max-md:mb-9">
           <Eyebrow>Çekim Paketleri</Eyebrow>
           <h2 className="section-title-glow mb-4 font-display text-[clamp(42px,5.5vw,72px)] leading-[0.95] text-brand-white">
             HİZMET <span className="section-title-glow-accent text-brand-blue">PAKETLERİMİZ</span>
@@ -210,6 +211,10 @@ export default function Packages() {
           </p>
         </FadeUp>
 
+        {/* Telefonda dört paket alt alta ~7 ekran tutuyordu ve gerçek işler 10.
+            ekrana kalıyordu; orada yana kaydırılan kartlara dönüşüyorlar.
+            Masaüstü düzeni (sağlı sollu satırlar) aynı. */}
+        <MobileCarousel labels={PACKAGES.map((pkg) => pkg.label)}>
         {PACKAGES.map((pkg, i) => {
           const reverse = i % 2 === 1;
           return (
@@ -217,9 +222,11 @@ export default function Packages() {
               key={pkg.id}
               // Hizmetler bölümündeki "Paket 02'de" etiketleri buraya bağlanıyor.
               id={`paket-${pkg.id}`}
-              className="mb-20 scroll-mt-24 grid grid-cols-2 items-center gap-0 last:mb-0 max-md:grid-cols-1">
+              // Şeritte kenardan ucu görünen kart "görünür" eşiğini geçmiyor ve
+              // saydam kalıyordu; telefonda belirme animasyonu kartlarda kapalı.
+              className="mb-20 scroll-mt-24 grid grid-cols-2 items-center gap-0 last:mb-0 max-md:mb-0 max-md:flex max-md:w-[86%] max-md:shrink-0 max-md:snap-center max-md:flex-col max-md:items-stretch max-md:overflow-hidden max-md:rounded-[24px] max-md:border-[1.5px] max-md:border-white/8 max-md:bg-brand-card max-md:transform-none! max-md:opacity-100!">
               <div
-                className={`mx-auto w-full max-w-85 ${reverse ? "md:order-2" : "md:order-1"}`}>
+                className={`mx-auto w-full max-w-85 max-md:max-w-none ${reverse ? "md:order-2" : "md:order-1"}`}>
                 <VideoCard
                   videoSrc={pkg.videoSrc}
                   youtubeId={pkg.youtubeId}
@@ -233,7 +240,7 @@ export default function Packages() {
                   // Gradyan artık kartın arka planı değil, kapağın ÜSTÜNDEKİ
                   // renk katmanı — önizleme oynarken saydamlaşıyor.
                   tintClassName={pkg.gradient}
-                  className="aspect-9/16 rounded-drone border-[1.5px] border-brand-blue/15 bg-brand-dark shadow-[0_24px_60px_rgba(0,0,0,.5)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-brand-blue hover:shadow-[0_32px_80px_rgba(33,150,243,.25)]"
+                  className="aspect-9/16 rounded-drone max-md:aspect-[5/4] max-md:rounded-none max-md:border-0! max-md:shadow-none! border-[1.5px] border-brand-blue/15 bg-brand-dark shadow-[0_24px_60px_rgba(0,0,0,.5)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-brand-blue hover:shadow-[0_32px_80px_rgba(33,150,243,.25)]"
                   hoverHint="▶ Önizle"
                   pulseHint={i === 0}
                   placeholder={
@@ -261,20 +268,24 @@ export default function Packages() {
               </div>
 
               <div
-                className={`px-14 py-10 max-md:px-4 max-md:py-8 ${reverse ? "md:order-1" : "md:order-2"}`}>
-                <div className="-mb-4 font-display text-7xl leading-none text-brand-blue/10">
+                className={`px-14 py-10 max-md:flex max-md:flex-1 max-md:flex-col max-md:px-5 max-md:pt-5 max-md:pb-6 ${reverse ? "md:order-1" : "md:order-2"}`}>
+                <div className="-mb-4 font-display text-7xl leading-none text-brand-blue/10 max-md:hidden">
                   {pkg.num}
                 </div>
-                <span className="mb-3.5 inline-block rounded-pill border border-brand-blue/20 bg-brand-blue/8 px-3.5 py-1.25 text-[10px] font-bold tracking-[3px] text-brand-blue uppercase">
+                <span className="mb-3.5 inline-block max-md:hidden rounded-pill border border-brand-blue/20 bg-brand-blue/8 px-3.5 py-1.25 text-[10px] font-bold tracking-[3px] text-brand-blue uppercase">
                   {pkg.tag}
                 </span>
-                <h3 className="mb-4 font-display text-4xl leading-tight tracking-wide text-brand-white">
+                {/* Hizmetler bölümü paketlere numarayla bağlanıyor ("Paket 02'de"). */}
+                <span className="mb-1.5 text-[11px] font-bold tracking-[3px] text-brand-blue uppercase md:hidden">
+                  Paket {pkg.num}
+                </span>
+                <h3 className="mb-4 font-display text-4xl leading-tight tracking-wide text-brand-white max-md:mb-2 max-md:text-[28px]">
                   {pkg.title}
                 </h3>
-                <p className="mb-7 max-w-105 text-[15px] leading-loose font-light text-brand-offwhite">
+                <p className="mb-7 max-w-105 text-[15px] leading-loose font-light text-brand-offwhite max-md:mb-4 max-md:text-sm max-md:leading-relaxed">
                   {pkg.desc}
                 </p>
-                <ul className="mb-8 flex flex-col gap-2.5">
+                <ul className="mb-8 flex flex-col gap-2.5 max-md:mb-5 max-md:gap-1.5">
                   {pkg.features.map((feature) => (
                     <li
                       key={feature}
@@ -286,15 +297,18 @@ export default function Packages() {
                 {/* "Daha Fazla Örnek Gör" butonu dört pakette de aynıydı, yani
                     /projeler'e giden dört özdeş link. Bölümün sonundaki tek
                     "Tüm Projeler" kartında birleştirildi. */}
-                <Button href="#contact">Fiyat Al</Button>
+                <Button href="#contact" className="max-md:mt-auto max-md:justify-center max-md:py-3.5">
+                  Fiyat Al
+                </Button>
               </div>
             </FadeUp>
           );
         })}
+        </MobileCarousel>
 
         {/* Bölümü kapatan portföy kartı: dört paketi gezdikten sonra doğal
             sonraki adım tüm işleri görmek. */}
-        <FadeUp className="mt-20">
+        <FadeUp className="mt-20 max-md:mt-8">
           <Link
             href="/projeler"
             className="group relative flex items-center justify-between gap-8 overflow-hidden rounded-drone border-[1.5px] border-brand-blue/20 bg-[linear-gradient(135deg,#0d1a2e_0%,#0a2040_55%,#0d1a2e_100%)] px-12 py-10 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-[0_28px_70px_rgba(33,150,243,.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue max-md:flex-col max-md:items-start max-md:gap-6 max-md:px-8 max-md:py-8">
