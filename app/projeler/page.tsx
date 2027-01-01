@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Eyebrow from "@/components/ui/Eyebrow";
 import ProjectCover from "@/components/ui/ProjectCover";
+import ProjectMap from "@/components/sections/ProjectMap";
+import { MAP_AREAS } from "@/lib/map";
 import { PROJECTS } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -14,12 +16,21 @@ export default function ProjelerPage() {
   return (
     <section className="bg-brand-black pt-40 pb-25">
       <div className="mx-auto max-w-[1240px] px-8">
-        <div className="mb-16">
+        <div className="mb-10">
           <Eyebrow>Projelerimiz</Eyebrow>
           <h1 className="font-display text-[clamp(42px,5.5vw,72px)] leading-[0.95] text-brand-white">
             TAMAMLANAN <span className="text-brand-blue">PROJELER</span>
           </h1>
+          <p className="mt-4 max-w-[580px] text-base leading-relaxed font-light text-brand-offwhite">
+            Haritada bir semt seçin, orada çektiğimiz işler açılsın. Tüm liste hemen altında.
+          </p>
         </div>
+
+        <ProjectMap areas={MAP_AREAS} />
+
+        <h2 className="mb-6 font-display text-3xl tracking-wide text-brand-white">
+          Tüm projeler ({PROJECTS.length})
+        </h2>
 
         <div className="grid grid-cols-3 gap-6 max-md:grid-cols-2 max-sm:grid-cols-1">
           {PROJECTS.map((project) => (
@@ -48,9 +59,9 @@ export default function ProjelerPage() {
                     />
                   </span>
                 )}
-                <h2 className="font-display text-2xl leading-tight tracking-wide text-white">
+                <h3 className="font-display text-2xl leading-tight tracking-wide text-white">
                   {project.title}
-                </h2>
+                </h3>
               </div>
             </Link>
           ))}
