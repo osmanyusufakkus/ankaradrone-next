@@ -85,13 +85,11 @@ hosting sağlayıcısının ortam değişkeni ekranına girin.
 
 ## 5. Analitik
 
-Site Netlify'da yayında ve **şu an ziyaretçi verisi toplanmıyor.** Koddaki
-`@vercel/analytics` ve `@vercel/speed-insights` yalnızca Vercel'de çalışır, bu
-yüzden Netlify'da hiç yüklenmezler.
+Ziyaretçi istatistiği için **Umami Cloud** kullanılıyor (çerezsiz, onay banner'ı
+gerekmez). Yalnızca `ankara-drone.com` sayılır; yerel geliştirme ve Netlify
+önizlemeleri sayılmaz. Veriler cloud.umami.is panelinde.
 
-- [ ] Plausible, Umami veya Netlify Analytics'ten birini seçip `app/layout.tsx`
-      içindeki Vercel satırlarının yerine ekleyin. Plausible ve Umami çerezsizdir;
-      çerez banner'ı gerekmez.
+- [x] `lib/site.ts` → `UMAMI_WEBSITE_ID` dolduruldu. Boş bırakılırsa veri toplanmaz.
 - [ ] Google Analytics eklemeye karar verirseniz çerez banner'ı **zorunlu hale
       gelir** ve `app/kvkk/page.tsx` içindeki 7. madde güncellenmelidir.
 

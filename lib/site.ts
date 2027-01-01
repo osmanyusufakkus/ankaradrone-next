@@ -25,6 +25,13 @@ export const SITE_TITLE = "AnkaraDrone – Profesyonel Drone Çekimleri";
 export const SITE_DESCRIPTION =
   "İnşaat, gayrimenkul ve kurumsal projeleriniz için profesyonel drone çekimleri, 3D modelleme ve animasyonlu videolar. Ankara merkezli.";
 
+/**
+ * Umami → Settings → Websites → Edit ekranındaki "Website ID". Gizli değildir,
+ * sayfanın kaynağında görünür. Boşken istatistik betiği hiç yüklenmez.
+ */
+export const UMAMI_WEBSITE_ID: string | undefined =
+  "cb58655c-25d6-44c1-9d41-51b4eb437b13";
+
 /** Digits only, international format — the form wa.me and tel: links are built from this. */
 const PHONE_E164 = "905545480697";
 

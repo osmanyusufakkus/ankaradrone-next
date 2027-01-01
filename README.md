@@ -59,6 +59,7 @@ Aradığınız satırı bulun, karşısındaki dosyayı açın.
 | Telefon, e-posta, adres | `lib/site.ts` → `CONTACT` |
 | Instagram / YouTube bağlantısı | `lib/site.ts` → `SOCIAL_LINKS` |
 | Site başlığı, açıklaması, alan adı | `lib/site.ts` |
+| Ziyaretçi istatistiği (Umami) kimliği | `lib/site.ts` → `UMAMI_WEBSITE_ID` |
 | İletişim formundaki "proje tipi" seçenekleri | `lib/site.ts` → `PROJECT_TYPES` |
 | Proje eklemek (YouTube'a yükleyip `npm run sync:youtube`) | `lib/youtube-catalog.json` (üretilir) |
 | Referans duvarında gösterme, sıra, firma adı, sektör, logo | `lib/project-overrides.ts` → `PROJECT_OVERRIDES` |
