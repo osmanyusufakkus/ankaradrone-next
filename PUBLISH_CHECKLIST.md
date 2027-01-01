@@ -32,11 +32,9 @@ grep -rn "TODO(içerik)" app components lib
 
 - [x] **Yer tutucu video** — w3schools örnek klibi kaldırıldı (2026-11-05);
       bütün proje videoları YouTube'dan geliyor.
-- [ ] **Hero arka plan videosu** — `lib/media.ts` içindeki `HERO_YOUTUBE_ID`
-      YouTube arka plan gömmesi (~1MB iframe) sayfa açılışını yavaşlatır ve
-      açılış hızı doğrudan güven algısıdır. Hero için 10-15 saniyelik, sessiz,
-      ~2MB'a sıkıştırılmış kendi MP4'ünüzü kullanın; YouTube'u diğer kartların
-      lightbox'ında bırakın.
+- [x] **Hero arka plan videosu** — `lib/media.ts` içindeki `HERO_VIDEO`
+      Kendi MP4'ünüz kullanılıyor: masaüstü ~30 MB, telefon ~20 MB (2026-11-05).
+      Değiştirmek için README → "Hero arka plan videosunu değiştirmek".
 - [x] **Proje sayfaları** — başlık, kapak, açıklama, konum ve tarih YouTube
       kanalından üretiliyor (2026-11-05). Düzeltmek istediğiniz alanı
       `lib/project-overrides.ts` içinde videonun kimliğiyle değiştirin.
@@ -87,29 +85,26 @@ hosting sağlayıcısının ortam değişkeni ekranına girin.
 
 ## 5. Analitik
 
-Site çerezsiz analitikle geliyor (`@vercel/analytics` + `@vercel/speed-insights`),
-bu yüzden **çerez onay banner'ı gerekmiyor.**
+Site Netlify'da yayında ve **şu an ziyaretçi verisi toplanmıyor.** Koddaki
+`@vercel/analytics` ve `@vercel/speed-insights` yalnızca Vercel'de çalışır, bu
+yüzden Netlify'da hiç yüklenmezler.
 
-- [ ] Vercel'e dağıttıktan sonra proje panelinden **Analytics** ve **Speed
-      Insights** sekmelerini açın — açılmazsa veri toplanmaz.
-- [ ] **Vercel dışında bir yerde barındıracaksanız** bu iki paket hiçbir şey
-      yapmaz. `app/layout.tsx` içindeki iki satırı Plausible veya Umami ile
-      değiştirin (ikisi de çerezsizdir, KVKK metni aynen geçerli kalır).
+- [ ] Plausible, Umami veya Netlify Analytics'ten birini seçip `app/layout.tsx`
+      içindeki Vercel satırlarının yerine ekleyin. Plausible ve Umami çerezsizdir;
+      çerez banner'ı gerekmez.
 - [ ] Google Analytics eklemeye karar verirseniz çerez banner'ı **zorunlu hale
       gelir** ve `app/kvkk/page.tsx` içindeki 7. madde güncellenmelidir.
 
 ## 6. Bağımlılık bakımı
 
-Site 18 Ağustos 2026'da **0 güvenlik açığı** ile Next.js 16.3.1'e alındı. Bu
+Site 5 Kasım 2026'da Next.js 16.4.5'e alındı; yayına giden paketlerde bilinen
+**0 güvenlik açığı** var (son kontrol: 1 Ocak 2027). Bu
 durum kendiliğinden korunmaz — paketler eskidikçe açıklar birikir.
 
 - [ ] Ayda bir `npm audit` çalıştırın.
 - [ ] Çıkan açıklar `npm audit fix` ile kapanıyorsa güvenle uygulayın (sürüm
       aralıklarını zorlamaz). `npm audit fix --force` ise ana sürüm atlatabilir
       — onu uygulamadan önce build alıp siteyi test edin.
-- [ ] Node sürümünüz **v20.15.0**; bazı geliştirme paketleri artık ≥20.19
-      istiyor (şu an yalnızca uyarı veriyor, üretimi etkilemiyor). Fırsat
-      bulunca Node 20 LTS'in güncel sürümüne geçin.
 
 ## 7. Yayın sonrası
 
