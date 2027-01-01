@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Raleway } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
@@ -13,6 +12,7 @@ import {
   SITE_TITLE,
   SITE_URL,
   SOCIAL_LINKS,
+  UMAMI_WEBSITE_ID,
 } from "@/lib/site";
 import "./globals.css";
 
@@ -111,28 +111,22 @@ export default function RootLayout({
         <Footer />
         <WhatsAppFab />
 
-        {/* Deliberately cookieless analytics. Google Analytics would drop
-            identifying cookies, which under KVKK means a consent banner on
-            every first visit — a banner that costs conversions on the exact
-            page we're trying to convert on. These two set no cookies and build
-            no cross-site profile, so no banner is required.
+        {/* Deliberately cookieless analytics (Umami Cloud). Google Analytics
+            would drop identifying cookies, which under KVKK means a consent
+            banner on every first visit — a banner that costs conversions on the
+            exact page we're trying to convert on.
 
-            Both only report when the site is deployed on Vercel. Elsewhere
-            their scripts (/_vercel/insights, /_vercel/speed-insights) 404 and
-            log console errors on every visit — which is what happened on
-            Netlify — so they are only rendered when Vercel's own build sets
-            VERCEL=1. On any other host, add Plausible or Umami (also
-            cookieless) here instead; nothing else changes.
-
-            Analytics = who visits and which pages/packages draw interest.
-            SpeedInsights = real-device Core Web Vitals, which is how you'll
-            actually find out whether the hero video or the grain overlay is
-            hurting phones, instead of guessing. */}
-        {process.env.VERCEL === "1" && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
+            data-domains keeps local development and Netlify previews out of the
+            numbers. data-performance records real-device Core Web Vitals, which
+            is how you find out whether the hero video hurts phones. */}
+        {UMAMI_WEBSITE_ID && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            strategy="afterInteractive"
+            data-website-id={UMAMI_WEBSITE_ID}
+            data-domains="ankara-drone.com,www.ankara-drone.com"
+            data-performance="true"
+          />
         )}
       </body>
     </html>
