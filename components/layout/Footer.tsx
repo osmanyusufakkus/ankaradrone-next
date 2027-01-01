@@ -52,7 +52,7 @@ export default function Footer() {
                 className="absolute -top-9 -left-[22px] h-[173px] w-[173px] max-w-none object-contain"
               />
             </div>
-            <p className="mb-5 max-w-[280px] text-sm leading-relaxed text-white/40">
+            <p className="mb-5 max-w-[280px] text-sm leading-relaxed text-white/60">
               Ankara merkezli profesyonel drone çekim hizmetleri. İnşaat, gayrimenkul ve
               kurumsal projeler.
             </p>
@@ -122,7 +122,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/6 pt-7 text-[13px] text-white/30 max-md:flex-col max-md:items-start max-md:gap-2">
+        <div className="flex items-center justify-between border-t border-white/6 pt-7 text-[13px] text-white/50 max-md:flex-col max-md:items-start max-md:gap-2">
           <span>
             © {year} {SITE_NAME}. Tüm hakları saklıdır.
           </span>

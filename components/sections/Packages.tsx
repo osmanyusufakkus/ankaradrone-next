@@ -94,7 +94,7 @@ const PACKAGES: Package[] = [
         Çekimleri
       </>
     ),
-    desc: "Şantiye süreçlerini periyodik drone çekimleriyle belgelleyin. Yatırımcılara ve paydaşlara görsel raporlar sunun, proje ilerleyişini adım adım kayıt altına alın.",
+    desc: "Şantiye süreçlerini periyodik drone çekimleriyle belgeleyin. Yatırımcılara ve paydaşlara görsel raporlar sunun, proje ilerleyişini adım adım kayıt altına alın.",
     features: [
       "Haftalık / aylık düzenli çekimler",
       "Ortofoto & harita üretimi",

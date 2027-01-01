@@ -63,8 +63,7 @@ Aradığınız satırı bulun, karşısındaki dosyayı açın.
 | Proje eklemek (YouTube'a yükleyip `npm run sync:youtube`) | `lib/youtube-catalog.json` (üretilir) |
 | Referans duvarında gösterme, sıra, firma adı, sektör, logo | `lib/project-overrides.ts` → `PROJECT_OVERRIDES` |
 | SSS soruları ve cevapları | `lib/faq.ts` → `FAQ_ITEMS` |
-| Hero arka plan videosu | `lib/media.ts` → `HERO_YOUTUBE_ID` |
-| Yer tutucu (dummy) video | `lib/media.ts` → `PLACEHOLDER_VIDEO_SRC` |
+| Hero arka plan videosu | `lib/media.ts` → `HERO_VIDEO` |
 | Hizmet paketleri (4 adet) | `components/sections/Packages.tsx` → `PACKAGES` |
 | Hizmet kartları (6 adet) | `components/sections/Services.tsx` → `SERVICES` |
 | İstatistik rakamları | `components/sections/Stats.tsx` → `STATS` |
@@ -189,12 +188,12 @@ düzen ve arama motorlarına verilen yapısal veri kendiliğinden güncellenir.
 
 > Yayınladıktan sonra `id` değerlerini **değiştirmeyin**; paylaştığınız bağlantılar kırılır.
 
-### `lib/media.ts` — yer tutucu medya
+### `lib/media.ts` — hero videosu
 
 | Sabit | Ne işe yarar |
 |---|---|
-| `PLACEHOLDER_VIDEO_SRC` | Gerçek videosu olmayan kartlarda oynayan geçici klip. **Yayına çıkmamalı.** |
-| `HERO_YOUTUBE_ID` | Ana sayfa arka plan videosu. `undefined` ise yerel yer tutucu oynar. |
+| `HERO_VIDEO` | Ana sayfa arka plan videosu: yatay ekran (`landscape`) ve telefon (`portrait`) için ayrı MP4, her biri için poster karesi. |
+| `HERO_YOUTUBE_ID` | Verilirse MP4 yerine bu YouTube videosu oynar. Şu an `undefined`, yani `HERO_VIDEO` kullanılıyor. |
 | `HERO_YOUTUBE_VERTICAL` | Hero videosu 9:16 ise `true` |
 
 ### Bölüm içindeki veriler
@@ -396,17 +395,18 @@ npm run sync:youtube
 
 1. Logo dosyasını (tercihen şeffaf arka planlı PNG) `public/images/references/` klasörüne koyun
 2. `lib/project-overrides.ts` içinde o videonun kaydına `logoUrl: "/images/references/dosyaadi.png"` ekleyin
-3. Logo yoksa baş harf rozeti gösterilmeye devam eder — bozulma olmaz
+3. Logo yoksa kartta firma adı yazıyla gösterilir — bozulma olmaz
 
 > Bir firmanın adını veya logosunu kullanmak için **yazılı onay** alın.
 
 ### Hero arka plan videosunu değiştirmek
 
-`lib/media.ts` → `HERO_YOUTUBE_ID` değerini video id'si yapın.
+1. Videonun yatay ve dikey (telefon) sürümünü, ilk karelerinden birer posterle `public/video/`
+   klasörüne koyun. Örnek ffmpeg komutları ve kalite notları `lib/media.ts` içinde.
+2. `lib/media.ts` → `HERO_VIDEO` içindeki dört dosya yolunu güncelleyin.
 
-Ama önerimiz: hero için YouTube yerine **kendi MP4 dosyanız**. YouTube gömmesi ~1MB'lık
-bir oynatıcı yükler ve açılış hızını düşürür. 10-15 saniyelik, sessiz, ~2MB'a sıkıştırılmış
-bir dosyayı `public/` altına koyup `PLACEHOLDER_VIDEO_SRC` yerine onu göstermek daha hızlıdır.
+MP4 yerine YouTube videosu da kullanılabilir (`HERO_YOUTUBE_ID`), ama YouTube gömmesi ~1MB'lık
+bir oynatıcı yükler ve açılış hızını düşürür.
 
 ### Yeni SSS sorusu eklemek
 
