@@ -45,7 +45,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="contact-gradient-dither relative scroll-mt-24 overflow-hidden border-y border-brand-blue/15 py-25"
+      className="contact-gradient-dither relative scroll-mt-24 overflow-clip border-y border-brand-blue/15 py-25"
     >
       <Image
         src="/images/AnkaraDroneDüz.png"
@@ -65,17 +65,17 @@ export default function Contact() {
           </p>
         </FadeUp>
 
-        <div className="grid grid-cols-[1.5fr_1fr] gap-10 max-md:grid-cols-1">
-          <FadeUp className="rounded-3xl border-[1.5px] border-white/8 bg-brand-card/60 p-8 max-sm:p-6 backdrop-blur-sm">
-            <QuotePanel />
-          </FadeUp>
+        <FadeUp className="rounded-3xl border-[1.5px] border-white/8 bg-brand-card/60 backdrop-blur-sm max-md:-mx-4">
+          <QuotePanel />
+        </FadeUp>
 
-          <FadeUp delay="0.1s" className="flex flex-col gap-4">
-            <p className="text-sm leading-relaxed font-light text-brand-offwhite">
+        <FadeUp delay="0.1s" className="mt-10">
+            <p className="mb-5 text-center text-sm leading-relaxed font-light text-brand-offwhite">
               Soruları geçip doğrudan da ulaşabilirsiniz. En hızlı yanıtı WhatsApp&apos;tan
               alırsınız.
             </p>
 
+            <div className="grid grid-cols-3 gap-4 max-md:grid-cols-1">
             {DIRECT_CHANNELS.map((channel) => (
               <a
                 key={channel.key}
@@ -109,12 +109,12 @@ export default function Contact() {
                 </span>
               </a>
             ))}
+            </div>
 
-            <p className="mt-1 text-xs tracking-wide text-white/35 uppercase">
+            <p className="mt-5 text-center text-xs tracking-wide text-white/35 uppercase">
               Ortalama yanıt süresi: 2 saat
             </p>
-          </FadeUp>
-        </div>
+        </FadeUp>
       </div>
     </section>
   );

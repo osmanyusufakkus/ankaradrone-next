@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { startTransition, useActionState, useId } from "react";
 import {
   submitContactForm,
   type ContactField,
@@ -12,6 +12,10 @@ import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/validation/contact";
 // Lives here rather than beside the action: a "use server" module can only
 // export async functions, and a const export there fails at runtime only.
 const INITIAL_STATE: ContactFormState = { status: "idle", message: "" };
+
+/** Sahneyi ilerleten alanlar; her dolu alan bir aşama (bkz. QuotePanel). */
+export const PROGRESS_FIELDS = ["name", "email", "phone", "projectType"] as const;
+export type FormProgress = Partial<Record<(typeof PROGRESS_FIELDS)[number], boolean>>;
 
 const FIELD_CLASSES =
   "w-full rounded-2xl border-[1.5px] border-white/10 bg-brand-black/40 px-4 py-3 text-[15px] text-brand-white transition-colors duration-200 placeholder:text-white/30 focus:border-brand-blue focus:outline-none aria-[invalid=true]:border-red-400/70";
@@ -32,10 +36,28 @@ type ContactFormProps = {
   /** Adım adım tekliften gelen cevaplar; form bunlarla dolu açılır. */
   initialProjectType?: string;
   initialMessage?: string;
+  /** Hangi alanların dolu olduğunu her değişiklikte bildirir. */
+  onProgress: (progress: FormProgress) => void;
+  onSendingChange: (sending: boolean) => void;
+  onSent: (message: string) => void;
 };
 
-export default function ContactForm({ initialProjectType, initialMessage }: ContactFormProps) {
-  const [state, formAction, pending] = useActionState(submitContactForm, INITIAL_STATE);
+export default function ContactForm({
+  initialProjectType,
+  initialMessage,
+  onProgress,
+  onSendingChange,
+  onSent,
+}: ContactFormProps) {
+  const [state, formAction, pending] = useActionState(
+    async (previous: ContactFormState, formData: FormData) => {
+      const next = await submitContactForm(previous, formData);
+      onSendingChange(false);
+      if (next.status === "success") onSent(next.message);
+      return next;
+    },
+    INITIAL_STATE,
+  );
   const uid = useId();
 
   const fieldId = (field: ContactField) => `${uid}-${field}`;
@@ -46,27 +68,26 @@ export default function ContactForm({ initialProjectType, initialMessage }: Cont
       ? { "aria-invalid": true as const, "aria-describedby": errorId(field) }
       : {};
 
-  if (state.status === "success") {
-    return (
-      <div
-        role="status"
-        className="flex h-full min-h-75 flex-col items-center justify-center rounded-3xl border-[1.5px] border-brand-blue/25 bg-brand-black/40 p-10 text-center"
-      >
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full border-[1.5px] border-brand-blue/40 bg-brand-blue/12">
-          <svg width="26" height="26" fill="none" stroke="#2196F3" strokeWidth="2.2" viewBox="0 0 24 24">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
-        <p className="font-display text-2xl tracking-wide text-brand-white">Mesajınız ulaştı</p>
-        <p className="mt-2 max-w-80 text-sm leading-relaxed font-light text-brand-offwhite">
-          {state.message}
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <form action={formAction} className="text-left">
+    <form
+      // `action` yerine onSubmit: React, action bitince formu sıfırlıyor ve
+      // hata durumunda seçili proje tipi siliniyordu.
+      onSubmit={(event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        onSendingChange(true);
+        startTransition(() => formAction(formData));
+      }}
+      onChange={(event) => {
+        const formData = new FormData(event.currentTarget);
+        onProgress(
+          Object.fromEntries(
+            PROGRESS_FIELDS.map((field) => [field, Boolean(String(formData.get(field) ?? "").trim())]),
+          ),
+        );
+      }}
+      className="text-left"
+    >
       {/*
         Honeypot: the neutral name and password-manager hints reduce false
         positives from browser autofill while bots that fill every text field
@@ -157,9 +178,13 @@ export default function ContactForm({ initialProjectType, initialMessage }: Cont
         <select
           id={fieldId("projectType")}
           name="projectType"
-          defaultValue={state.values?.projectType ?? initialProjectType ?? PROJECT_TYPES[0].id}
+          required
+          defaultValue={state.values?.projectType ?? initialProjectType ?? ""}
           className={FIELD_CLASSES}
         >
+          <option value="" disabled className="bg-brand-card">
+            Seçin
+          </option>
           {PROJECT_TYPES.map((type) => (
             <option key={type.id} value={type.id} className="bg-brand-card">
               {type.label}

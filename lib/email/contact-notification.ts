@@ -2,8 +2,9 @@ import { CONTACT, SITE_NAME, SITE_URL } from "@/lib/site";
 
 type ContactNotificationInput = {
   name: string;
-  email: string;
-  phone: string;
+  /** Kısa teklifte yalnızca biri gelir; form ikisini de ister. */
+  email?: string;
+  phone?: string;
   projectLabel: string;
   message: string;
   receivedAt: Date;
@@ -42,12 +43,12 @@ function formatReceivedAt(value: Date) {
 
 export function buildContactNotification(input: ContactNotificationInput) {
   const name = escapeHtml(input.name);
-  const email = escapeHtml(input.email);
-  const phone = escapeHtml(input.phone);
+  const email = input.email && escapeHtml(input.email);
+  const phone = input.phone && escapeHtml(input.phone);
   const projectLabel = escapeHtml(input.projectLabel);
   const message = escapeHtml(input.message).replace(/\r?\n/g, "<br>");
   const receivedAt = escapeHtml(formatReceivedAt(input.receivedAt));
-  const phoneDigits = toE164Digits(input.phone);
+  const phoneDigits = input.phone && toE164Digits(input.phone);
   const emailHref = `mailto:${email}`;
   const phoneHref = `tel:+${phoneDigits}`;
   const whatsappHref = `https://wa.me/${phoneDigits}`;
@@ -61,17 +62,16 @@ export function buildContactNotification(input: ContactNotificationInput) {
     `${SITE_NAME.toUpperCase()} — YENİ TEKLİF TALEBİ`,
     "",
     `Ad Soyad: ${input.name}`,
-    `E-posta: ${input.email}`,
-    `Telefon: ${input.phone}`,
+    ...(input.email ? [`E-posta: ${input.email}`] : []),
+    ...(input.phone ? [`Telefon: ${input.phone}`] : []),
     `Proje tipi: ${input.projectLabel}`,
     `Gönderim zamanı: ${formatReceivedAt(input.receivedAt)}`,
     "",
     "MESAJ",
     input.message,
     "",
-    `E-postayla yanıtla: mailto:${input.email}`,
-    `Telefon: ${phoneHref}`,
-    `WhatsApp: ${whatsappHref}`,
+    ...(input.email ? [`E-postayla yanıtla: mailto:${input.email}`] : []),
+    ...(input.phone ? [`Telefon: ${phoneHref}`, `WhatsApp: ${whatsappHref}`] : []),
     "",
     `Bu bildirim ${SITE_URL} iletişim formundan gönderildi.`,
   ].join("\n");
@@ -130,14 +130,14 @@ export function buildContactNotification(input: ContactNotificationInput) {
                     <td width="34%" style="padding:14px 18px;border-bottom:1px solid #e8eef5;background:#f7f9fc;font-size:11px;line-height:16px;font-weight:700;letter-spacing:1px;color:#6e7a8c;">AD SOYAD</td>
                     <td style="padding:14px 18px;border-bottom:1px solid #e8eef5;font-size:14px;line-height:20px;font-weight:600;color:#172033;">${name}</td>
                   </tr>
-                  <tr>
+                  ${email ? `<tr>
                     <td width="34%" style="padding:14px 18px;border-bottom:1px solid #e8eef5;background:#f7f9fc;font-size:11px;line-height:16px;font-weight:700;letter-spacing:1px;color:#6e7a8c;">E-POSTA</td>
                     <td style="padding:14px 18px;border-bottom:1px solid #e8eef5;font-size:14px;line-height:20px;color:#172033;word-break:break-word;"><a href="${emailHref}" style="color:#147ad6;text-decoration:underline;">${email}</a></td>
-                  </tr>
-                  <tr>
+                  </tr>` : ""}
+                  ${phone ? `<tr>
                     <td width="34%" style="padding:14px 18px;border-bottom:1px solid #e8eef5;background:#f7f9fc;font-size:11px;line-height:16px;font-weight:700;letter-spacing:1px;color:#6e7a8c;">TELEFON</td>
                     <td style="padding:14px 18px;border-bottom:1px solid #e8eef5;font-size:14px;line-height:20px;color:#172033;"><a href="${phoneHref}" style="color:#147ad6;text-decoration:underline;">${phone}</a></td>
-                  </tr>
+                  </tr>` : ""}
                   <tr>
                     <td width="34%" style="padding:14px 18px;border-bottom:1px solid #e8eef5;background:#f7f9fc;font-size:11px;line-height:16px;font-weight:700;letter-spacing:1px;color:#6e7a8c;">PROJE TİPİ</td>
                     <td style="padding:14px 18px;border-bottom:1px solid #e8eef5;font-size:14px;line-height:20px;color:#172033;">${projectLabel}</td>
@@ -161,16 +161,16 @@ export function buildContactNotification(input: ContactNotificationInput) {
               <td class="mobile-pad" style="padding:16px 36px 34px;">
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
-                    <td class="mobile-block" align="center" style="border-radius:10px;background:#147ad6;">
+                    ${email ? `<td class="mobile-block" align="center" style="border-radius:10px;background:#147ad6;">
                       <a href="${emailHref}" style="display:block;padding:14px 18px;font-size:14px;line-height:18px;font-weight:700;color:#ffffff;text-decoration:none;">E-postayla yanıtla</a>
-                    </td>
-                    <td width="10" class="mobile-block"></td>
-                    <td class="mobile-block" align="center" style="border:1px solid #cfd9e6;border-radius:10px;background:#ffffff;">
+                    </td>` : ""}
+                    ${email && phone ? `<td width="10" class="mobile-block"></td>` : ""}
+                    ${phone ? `<td class="mobile-block" align="center" style="border:1px solid #cfd9e6;border-radius:10px;background:#ffffff;">
                       <a href="${whatsappHref}" style="display:block;padding:13px 18px;font-size:14px;line-height:18px;font-weight:700;color:#17324f;text-decoration:none;">WhatsApp'tan yaz</a>
-                    </td>
+                    </td>` : ""}
                   </tr>
                 </table>
-                <p style="margin:14px 0 0;font-size:12px;line-height:19px;color:#7a8698;text-align:center;">Bu e-postaya normal şekilde yanıt verdiğinde mesaj doğrudan ${name} kişisine gider.</p>
+                <p style="margin:14px 0 0;font-size:12px;line-height:19px;color:#7a8698;text-align:center;">${email ? `Bu e-postaya normal şekilde yanıt verdiğinde mesaj doğrudan ${name} kişisine gider.` : `${name} e-posta adresi bırakmadı; telefonla ya da WhatsApp'tan ulaşın.`}</p>
               </td>
             </tr>
 

@@ -27,6 +27,7 @@
   --animate-pulse-glow: pulseGlow 1.8s ease-out 2;
   --animate-modal-fade: modalFadeIn 0.3s ease both;
   --animate-modal-pop: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-rec-blink: recBlink 1.6s steps(1) infinite;
 }
 
 /*
@@ -176,6 +177,13 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+/* Teklif sahnesindeki kayıt ışığı. */
+@keyframes recBlink {
+  50% {
+    opacity: 0.25;
   }
 }
 
