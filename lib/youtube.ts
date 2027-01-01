@@ -50,6 +50,27 @@ export function youtubeEmbedUrl({
 }
 
 /**
+ * Reels görünümündeki oynatıcı (bkz. components/ui/ReelsViewer.tsx). YouTube'un
+ * kendi kontrolleri kapalı; oynatıcı `enablejsapi` ile dışarıdan yönetiliyor.
+ * Sessiz başlıyor, çünkü telefonlar sesli videoyu kendiliğinden oynatmıyor.
+ */
+export function youtubeReelUrl(videoId: string, autoplay: boolean, origin: string) {
+  const params = new URLSearchParams({
+    autoplay: autoplay ? "1" : "0",
+    mute: "1",
+    controls: "0",
+    disablekb: "1",
+    fs: "0",
+    iv_load_policy: "3",
+    playsinline: "1",
+    rel: "0",
+    enablejsapi: "1",
+    origin,
+  });
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+}
+
+/**
  * Kapak yüklenirken gösterilen 9x16 bulanık yer tutucu (383 bayt, koyu lacivert).
  * Uzak görsellerde Next bunu otomatik üretemiyor, elle vermek gerekiyor.
  */

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useHoverCapable, useReducedMotion } from "@/hooks/useMediaQuery";
 import YouTubeEmbed from "@/components/ui/YouTubeEmbed";
 import VideoLightbox from "@/components/ui/VideoLightbox";
+import { useReels } from "@/components/ui/ReelsViewer";
 import { COVER_BLUR_DATA_URL, youtubeThumbnail } from "@/lib/youtube";
 
 /**
@@ -65,6 +66,11 @@ type VideoCardProps = {
   projectHref?: string;
   caption?: string;
   meta?: string;
+  /**
+   * Kart bir ReelsProvider içindeyse: tıklayınca lightbox yerine kaydırmalı
+   * tam ekran görünüm bu projeden başlayarak açılır.
+   */
+  reelSlug?: string;
 };
 
 export default function VideoCard({
@@ -85,7 +91,9 @@ export default function VideoCard({
   projectHref,
   caption,
   meta,
+  reelSlug,
 }: VideoCardProps) {
+  const openReel = useReels();
   const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const intentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -145,7 +153,8 @@ export default function VideoCard({
 
   const handleOpen = () => {
     stopPreview();
-    setLightboxOpen(true);
+    if (openReel && reelSlug) openReel(reelSlug);
+    else setLightboxOpen(true);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
