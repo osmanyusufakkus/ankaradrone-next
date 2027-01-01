@@ -28,7 +28,13 @@ function FieldError({ id, children }: { id: string; children?: string }) {
   );
 }
 
-export default function ContactForm() {
+type ContactFormProps = {
+  /** Adım adım tekliften gelen cevaplar; form bunlarla dolu açılır. */
+  initialProjectType?: string;
+  initialMessage?: string;
+};
+
+export default function ContactForm({ initialProjectType, initialMessage }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitContactForm, INITIAL_STATE);
   const uid = useId();
 
@@ -151,7 +157,7 @@ export default function ContactForm() {
         <select
           id={fieldId("projectType")}
           name="projectType"
-          defaultValue={state.values?.projectType ?? PROJECT_TYPES[0].id}
+          defaultValue={state.values?.projectType ?? initialProjectType ?? PROJECT_TYPES[0].id}
           className={FIELD_CLASSES}
         >
           {PROJECT_TYPES.map((type) => (
@@ -171,7 +177,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={4}
-          defaultValue={state.values?.message}
+          defaultValue={state.values?.message ?? initialMessage}
           placeholder="Çekim yeri, tarih ve beklentileriniz hakkında kısaca bilgi verin."
           className={`${FIELD_CLASSES} resize-y`}
           {...errorProps("message")}

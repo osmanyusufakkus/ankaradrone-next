@@ -1,6 +1,6 @@
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
-import ContactForm from "@/components/ui/ContactForm";
+import QuotePanel from "@/components/ui/QuotePanel";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { CONTACT } from "@/lib/site";
 
@@ -67,13 +67,13 @@ export default function Contact() {
 
         <div className="grid grid-cols-[1.5fr_1fr] gap-10 max-md:grid-cols-1">
           <FadeUp className="rounded-3xl border-[1.5px] border-white/8 bg-brand-card/60 p-8 max-sm:p-6 backdrop-blur-sm">
-            <ContactForm />
+            <QuotePanel />
           </FadeUp>
 
           <FadeUp delay="0.1s" className="flex flex-col gap-4">
             <p className="text-sm leading-relaxed font-light text-brand-offwhite">
-              Form doldurmak istemiyorsanız doğrudan da ulaşabilirsiniz — en hızlı yanıtı
-              WhatsApp&apos;tan alırsınız.
+              Soruları geçip doğrudan da ulaşabilirsiniz. En hızlı yanıtı WhatsApp&apos;tan
+              alırsınız.
             </p>
 
             {DIRECT_CHANNELS.map((channel) => (
